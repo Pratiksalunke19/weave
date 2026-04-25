@@ -108,7 +108,7 @@ contract WeaveVault {
         require(INIT.transfer(msg.sender, totalClaimable), "Transfer failed");
     }
 
-    function compound() external onlyKeeper {
+    function compound() external {
         // Mock compound logic for MVP
         // In reality, this claims rewards across minitias and swaps esINIT -> INIT
         uint256 mockRewards = totalAssets / 100; // 1% mock yield increase

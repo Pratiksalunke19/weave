@@ -21,6 +21,7 @@ export default function Deposit() {
     address: VAULT_ADDRESS,
     abi: VAULT_ABI,
     functionName: 'sharePrice',
+    query: { refetchInterval: 3000 },
   })
 
   // Write contracts
@@ -61,6 +62,10 @@ export default function Deposit() {
         args: [amountWei],
       })
       
+      // For demo purposes, track total deposited to calculate accurate earnings
+      const currentDeposited = Number(localStorage.getItem(`deposited_${address}`)) || 0
+      localStorage.setItem(`deposited_${address}`, (currentDeposited + Number(amount)).toString())
+
       setAmount('')
     } catch (e) {
       console.error(e)

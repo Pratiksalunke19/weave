@@ -12,9 +12,10 @@ contract DeployWeave is Script {
         
         vm.startBroadcast(deployerPrivateKey);
 
-        // 1. Deploy MockINIT (acts as the INIT deposit token)
-        MockINIT initToken = new MockINIT();
-        console.log("MockINIT deployed at:", address(initToken));
+        // 1. Use existing MockINIT
+        address initTokenAddress = vm.envAddress("MOCK_INIT_ADDRESS");
+        MockINIT initToken = MockINIT(initTokenAddress);
+        console.log("MockINIT reused at:", address(initToken));
 
         // 2. Deploy WeaveVault (keeper = deployer for MVP)
         address deployer = vm.addr(deployerPrivateKey);
